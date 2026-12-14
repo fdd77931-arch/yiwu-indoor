@@ -1,0 +1,25 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' blob: data:; worker-src 'self' blob:; object-src 'none'; form-action 'none'">
+<link rel="icon" href="data:,"><title>栖景 · 室内环境分析</title><link rel="stylesheet" href="style.css">
+<header><nav><svg width="36" height="36" viewBox="0 0 36 36"><rect width="36" height="36" rx="10" fill="#126355"/><path d="M7 26V15L18 7l11 8v11h-6M12 19h5v7h-5z" fill="none" stroke="white" stroke-width="2.2"/><path fill="#b9ec89" d="M20 23q-1-8 7-8-1 8-7 8"/></svg><strong>栖景</strong><span>义乌福田 · 室内环境研究</span><button id="help">指标说明 ↗</button></nav></header>
+<main><div class="line"><div><small>INDOOR EXPOSURE　 /　 V1.0</small><h1>室内环境分析</h1></div><span class="badge">●　仅在本机处理</span></div>
+<section id="drop">
+<svg viewBox="0 0 320 156" width="300" fill="none" stroke="#286e60" stroke-width="2" stroke-linejoin="round">
+<path fill="#e0efde" stroke="none" d="M43 141V87a67 67 0 0 1 110-51 73 73 0 0 1 122 55v50"/>
+<path fill="#fff" d="M119 18h120v89H119z"/><path fill="#c1e9ea" d="M125 24h108v76H125z"/><path fill="#a5d69a" stroke="none" d="M126 82q20-38 51-10t55-21v48H126"/><path d="M179 24v76m-54-52h108M25 141h270"/>
+<path fill="#8bc4ad" d="M95 127V89q0-13 13-13h100q13 0 13 13v38z"/><path d="M158 76v44M105 134v7m106-7v7"/><path fill="#fff" d="M105 111h106v20H105z"/><path fill="#ffcc80" d="m119 89 23-4 4 22-23 4z"/><path fill="#62b499" d="M85 105q10-13 20 0v15h106v-15q10-13 20 0v29H85z"/>
+<path d="M61 119V70"/><path fill="#8ac574" d="M61 104Q39 101 37 81q20 2 24 23m0-12q4-27 21-27 0 17-21 27m0-10Q41 64 55 50q13 8 6 32"/><path fill="#fff" d="M47 112h28l-5 29H52z"/><path d="M263 141V77m-10 63h20"/><path fill="#ffda91" d="M244 77h38l-9-26h-20z"/></svg>
+<div><h2>拖放室内照片到这里</h2><p>支持 JPG、PNG、WebP，可一次选择多张</p><button class="primary" id="pick">＋　选择照片</button> <button id="dir">导入文件夹</button></div>
+<input hidden type=file multiple id="files" accept="image/jpeg,image/png,image/webp"><input hidden type=file multiple webkitdirectory id="folder"></section>
+<p>建议命名为 <b>YW001_客厅_01.jpg</b>，首个下划线前为个人编号，可在列表修改。刷新会清空数据，请及时导出。</p>
+<div class="line actions"><h2 id="count">照片队列</h2><div><button id="clear">清空</button> <button id="save" disabled>导出结果 ZIP ↓</button> <button id="run" class="primary" disabled>开始分析 ▷</button></div></div>
+<p id="msg" role="status"></p>
+<article id="preview" hidden><div><div class="line"><b id="title"></b><div><a id="download">下载结果图</a> <button id="toggle">查看原图</button></div></div><img id="result"></div><div id="metrics"></div></article>
+<div class="panel"><div class="tabs"><button class="active" id="photos">逐图结果</button><button id="people">按编号汇总</button></div><div class="scroll"><table><thead></thead><tbody></tbody></table></div><p id="empty">还没有照片，导入后可在这里核对编号</p></div>
+<footer>SegFormer-B0　·　ADE20K　 /　仅供非商业研究评估，尚未完成义乌队列验证　 <a href="SegFormer-LICENSE.txt">模型许可</a></footer>
+</main>
+<dialog><h2>如何读懂结果</h2><p>每张图缩放到 512 × 512。模型在 128 × 128 网格上预测 150 类，取每格最高分，按类别统计占比。叠加图只高亮下列六组。</p>
+<p>个人指数 = 同一编号下成功照片的植物占比算术平均值（%）。其他各列也按照片等权平均。重复拍摄会增加对应视角权重。失败照片不参与均值，全部失败时留空。</p>
+<p>植物仅包含 plant，可能包含窗外植物。窗户为 windowpane。家具包含床、柜、桌、椅、沙发、架等指定类别。未列出的类别不高亮，六项合计可小于 100%。</p>
+<p>指数表示照片里的可见比例，不能代表实际面积、通风量或健康风险。请用去标识编号，避免拍到人脸、住址。导出的叠加图仍含住宅信息，请妥善保管。</p><button id="close" class="primary">知道了</button></dialog>
+<script src="ort.wasm.min.js"></script><script src="fflate.js"></script><script src="app.js"></script></html>
